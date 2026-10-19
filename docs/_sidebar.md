@@ -10,11 +10,23 @@
     * [JVM](/wiki/base/jvm)
     * [设计模式](/wiki/base/设计模式)
 	* [JDK新特性](/wiki/base/新特性) 
-   
+	
 * Spring
     * [基础概念](/wiki/spring/spring框架)
     * [运行原理](/wiki/spring/运行原理)
 	
+		
+* AI
+    * [AI全栈](/wiki/ai/ai全栈)
+    * [agent开发](/wiki/ai/agent开发)
+    * [AI应用开发](/wiki/ai/ai应用)	
+    * [Spring AI](/wiki/ai/springai)	
+
+* 技术拓展
+    * [Python](/wiki/python/python面试)
+    * [前端](/wiki/web/)	
+   
+
 * 微服务和中间件
     * [基础概念](/wiki/springcloud/基础概念)
     * [架构思想](/wiki/springcloud/架构思想)
@@ -37,7 +49,7 @@
 	* [ORM框架](/wiki/springcloud/ORM框架)	
 	* [日志管理](/wiki/springcloud/elk) 
 	* [流程组件](/wiki/springcloud/流程组件) 
-    
+	
 * 数据库
     * [事务](/wiki/database/事务)
     * [Mysql](/wiki/database/mysql)
@@ -54,7 +66,7 @@
 * 操作系统
    * [Linux](/wiki/system/linux)
    
- * 运维部署
+* 运维部署
    * [Nginx](/wiki/devops/nginx)
    * [Tomcat](/wiki/devops/tomcat)
    * [Docker](/wiki/devops/docker)     
@@ -64,6 +76,9 @@
    * [SVN](/wiki/tool/svn)
    * [Maven](/wiki/tool/maven)
    * [Idea](/wiki/tool/idea)
+   
+
+
 
   
     
