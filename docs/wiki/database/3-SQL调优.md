@@ -76,7 +76,7 @@ sharding-jdbc（当当）TSharding（蘑菇街）Atlas（奇虎360）Cobar（阿
 
 分库分表的核心理念就是对数据进行切分（Sharding），以及切分后如何对数据的快速定位与查询结果整合。而分库与分表都可以从：垂直（纵向）和水平（横向）两种纬度进行切分。
 
-![img](https://pics4.baidu.com/feed/64380cd7912397dd08ef38098ca9eab0d1a287d8.jpeg?token=95ff21523342e4253e97800ca5861d8c)
+![分库分表切分维度](./images/sharding-01-overview.jpg)
 
 下边我们就以订单相关的业务举例，看看如何做库、表的垂直和水平切分。
 
@@ -94,7 +94,7 @@ sharding-jdbc（当当）TSharding（蘑菇街）Atlas（奇虎360）Cobar（阿
 
 在一定程度上，垂直分库似乎提升了一些数据库性能，可实际上并没有解决由于单表数据量过大导致的性能问题，所以就需要配合水平切分方式来解决。
 
-![img](https://pics6.baidu.com/feed/8c1001e93901213f61c3010b86cc6ed62e2e952c.jpeg?token=c9faa45a37060cfdf2aeb2fb514db966)
+![垂直分库](./images/sharding-02-vertical-db.jpg)
 
 **2、垂直分表**
 
@@ -102,7 +102,7 @@ sharding-jdbc（当当）TSharding（蘑菇街）Atlas（奇虎360）Cobar（阿
 
 例如：一张order订单表，将订单金额、订单编号等访问频繁的字段，单独拆成一张表，把blob类型这样的大字段或访问不频繁的字段，拆分出来创建一个单独的扩展表work_extend，这样每张表只存储原表的一部分字段，再将拆分出来的表分散到不同的库中。
 
-![img](https://pics3.baidu.com/feed/1f178a82b9014a90186f9f3a7b5c6115b21bee9c.jpeg?token=ca8d52251feb2d20f38139cca3753946)
+![垂直分表](./images/sharding-03-vertical-table.jpg)
 
 我们知道数据库是以行为单位将数据加载到内存中，这样拆分以后核心表大多是访问频率较高的字段，而且字段长度也都较短，因而可以加载更多数据到内存中，来增加查询的命中率，减少磁盘IO，以此来提升数据库性能。
 
@@ -122,7 +122,7 @@ sharding-jdbc（当当）TSharding（蘑菇街）Atlas（奇虎360）Cobar（阿
 
 例如下图，订单DB_1、订单DB_1、订单DB_3三个数据库内有完全相同的表order，我们在访问某一笔订单时可以通过对订单的订单编号取模的方式订单编号 mod 3 （数据库实例数），指定该订单应该在哪个数据库中操作。
 
-![img](https://pics1.baidu.com/feed/3b87e950352ac65c51e2a68a29d9ea1692138a13.jpeg?token=2d4a9cae80e91285f26c83c0935a9ac2)
+![水平分库](./images/sharding-04-horizontal-db.jpg)
 
 **2、水平分表**
 
@@ -130,11 +130,11 @@ sharding-jdbc（当当）TSharding（蘑菇街）Atlas（奇虎360）Cobar（阿
 
 例如：一张order订单表有 900万数据，经过水平拆分出来三个表，order_1、order_2、order_3，每张表存有数据 300万，以此类推。
 
-![img](https://pics6.baidu.com/feed/b17eca8065380cd767f0d17c746ff5335882816c.jpeg?token=ef8948e85e6dafcf3da28bd5b3424fa5)
+![水平分表](./images/sharding-05-horizontal-table.jpg)
 
 水平分表尽管拆分了表，但子表都还是在同一个数据库实例中，只是解决了单一表数据量过大的问题，并没有将拆分后的表分散到不同的机器上，还在竞争同一个物理机的CPU、内存、网络IO等。要想进一步提升性能，就需要将拆分后的表分散到不同的数据库中，达到分布式的效果。
 
-![img](https://pics1.baidu.com/feed/b17eca8065380cd7aca99746756ff5335882819c.jpeg?token=983b7a60b69eaec50923a2d225d4f90f)
+![水平切分扩展示意](./images/sharding-06-sharding-mode.jpg)
 
 **水平切分的优点：**
 

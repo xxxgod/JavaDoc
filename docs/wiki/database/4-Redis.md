@@ -118,4 +118,4 @@ Redis比Memchache出现晚一些，由于Redis 卓越的性能以及弥补Memcha
 5、Redis只支持单核，而Memchache支持多核。
 
 ## 应用场景
-![redis应用场景](https://xxxgod.gitee.io/javadoc/image/database/redisScene.png)
+![redis应用场景](../../image/database/redisScene.png)

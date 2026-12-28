@@ -18,13 +18,13 @@ Dubbo是阿里巴巴开源的基于 Java 的高性能 RPC 分布式服务框架�
 
 下面这张图可以很清楚的诠释，最重要的一点是，分布式架构可以承受更大规模的并发流量。
 
-![img](https://img-blog.csdn.net/20181002113705457?watermark/2/text/aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L21vYWt1bg==/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70)
+![Dubbo分布式架构](./images/dubbo-01-arch.jpg)
 
  
 
 下面是 Dubbo 的服务治理图。
 
-![img](https://img-blog.csdn.net/20181002113717176?watermark/2/text/aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L21vYWt1bg==/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70)
+![Dubbo服务治理图](./images/dubbo-02-governance.jpg)
 
  
 
@@ -38,7 +38,7 @@ Dubbo 使用的是 RPC 通信，而 Spring Cloud 使用的是 HTTP RESTFul 方�
 
 2）组成部分不同
 
-![img](https://img-blog.csdn.net/20181002113728152?watermark/2/text/aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L21vYWt1bg==/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70)
+![Dubbo与SpringCloud组成对比](./images/dubbo-03-components.jpg)
 
  
 
@@ -70,11 +70,11 @@ Dubbo 的服务容器只是一个简单的 Main 方法，并加载一个简单�
 
  
 
-![img](https://img-blog.csdn.net/20181002113745869?watermark/2/text/aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L21vYWt1bg==/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70)
+![Dubbo节点角色](./images/dubbo-04-roles.jpg)
 
 **8、画一画服务注册与发现的流程图**
 
-![img](https://img-blog.csdn.net/20181002113850939?watermark/2/text/aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L21vYWt1bg==/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70)
+![Dubbo服务注册与发现流程](./images/dubbo-05-register-discover.png)
 
  
 
@@ -95,13 +95,13 @@ Dubbo 的服务容器只是一个简单的 Main 方法，并加载一个简单�
 
  
 
-![img](https://img-blog.csdn.net/20181002113904858?watermark/2/text/aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L21vYWt1bg==/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70)
+![Dubbo核心配置](./images/dubbo-06-config.jpg)
 
 配置之间的关系见下图。
 
  
 
-![img](https://img-blog.csdn.net/20181002113916948?watermark/2/text/aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L21vYWt1bg==/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70)
+![Dubbo配置关系图](./images/dubbo-07-config-relation.jpg)
 
 **12、在 Provider 上可以配置的 Consumer 端的属性有哪些？**
 
@@ -126,13 +126,13 @@ Dubbo 默认使用 Netty 框架，也是推荐的选择，另外内容还集成�
 
  
 
-![img](https://img-blog.csdn.net/20181002113930188?watermark/2/text/aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L21vYWt1bg==/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70)
+![Dubbo集群容错方案](./images/dubbo-08-failover.jpg)
 
 **17、Dubbo有哪几种负载均衡策略，默认是哪种？**
 
  
 
-![img](https://img-blog.csdn.net/20181002113941952?watermark/2/text/aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L21vYWt1bg==/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70)
+![Dubbo负载均衡策略](./images/dubbo-09-loadbalance.jpg)
 
 **18、注册了多个同一样的服务，如果测试指定的某一个服务呢？**
 
@@ -162,7 +162,7 @@ Dubbo 是基于 NIO 的非阻塞实现并行调用，客户端不需要启动多
 
 异步调用流程图如下。
 
-![img](https://img-blog.csdn.net/20181002113955917?watermark/2/text/aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L21vYWt1bg==/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70)
+![Dubbo异步调用流程](./images/dubbo-10-async.jpg)
 
  
 
@@ -170,7 +170,7 @@ Dubbo 是基于 NIO 的非阻塞实现并行调用，客户端不需要启动多
 
 目前暂时不支持，后续可能采用基于 JTA/XA 规范实现，如以图所示。
 
-![img](https://img-blog.csdn.net/20181002114007181?watermark/2/text/aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L21vYWt1bg==/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70)
+![Dubbo分布式事务示意](./images/dubbo-11-xa.jpg)
 
  
 
