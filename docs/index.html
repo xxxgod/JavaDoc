@@ -7,7 +7,7 @@
   <meta name="description" content="JavaDoc 知识库" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
   <link rel="stylesheet" href="./_assets/vue.css">
-  <link rel="stylesheet" href="./_assets/sidebar-collapse.css?v=20261228">
+  <link rel="stylesheet" href="./_assets/sidebar.min.css">
 </head>
 <body>
   <div id="app"></div>
@@ -24,7 +24,8 @@
     copyCode: false,
     externalLinkTarget: '_blank',
     alias: {
-      '/.*/_sidebar.md': '/_sidebar.md'
+      '/.*/_sidebar.md': '/_sidebar.md',
+      '/.*/_navbar.md': '/_navbar.md'
     },
     loadNavbar: true,
     search: {
@@ -49,7 +50,7 @@
   <script src="./_assets/search.min.js"></script>
   <!-- 图片缩放（本地） -->
   <script src="./_assets/zoom-image.min.js"></script>
-  <!-- 侧边栏分组折叠（本地） -->
-  <script src="./_assets/sidebar-collapse.js?v=20261228"></script>
+  <!-- 侧边栏分组折叠插件（本地，事件委托不丢绑定） -->
+  <script src="./_assets/docsify-sidebar-collapse.min.js"></script>
 </body>
 </html>
