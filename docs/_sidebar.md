@@ -48,6 +48,7 @@
 	
 * 软件设计
     * [设计模式](/wiki/design/1-设计模式)
+    * [DDD领域驱动设计](/wiki/design/2-DDD领域驱动设计)
 
 * 数据结构和算法
     * [数据结构](/wiki/structure/1-数据结构)
